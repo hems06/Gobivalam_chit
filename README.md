@@ -12,7 +12,7 @@ React + TypeScript + Tailwind + Framer Motion + Lucide (frontend) and Node/Expre
 | Name | Required | Notes |
 |---|---|---|
 | `DATABASE_URL` | yes | Neon connection string (use the pooled `-pooler` host, `sslmode=require`). |
-| `ADMIN_TOKEN` | optional | Long random string. Enables `GET /api/enquiries`; unset = endpoint returns 404. |
+| `ADMIN_TOKEN` | optional | Long random string (e.g. `openssl rand -hex 32`). Enables the admin enquiries sheet / `GET /api/enquiries`; unset = endpoint returns 404. |
 | `CORS_ORIGIN` | optional | Only if the frontend is on a different origin. |
 
 Never prefix these with `VITE_` – that would put them in the public bundle. See `.env.example`.
@@ -36,12 +36,15 @@ Never prefix these with `VITE_` – that would put them in the public bundle. Se
    curl https://YOUR-DOMAIN/api/health/db
    curl -H "Authorization: Bearer $ADMIN_TOKEN" https://YOUR-DOMAIN/api/enquiries
    ```
-   Then submit the enquiry form once and confirm the row appears.
+   Then submit the enquiry form once and confirm the row appears (see "Viewing enquiries").
 
 ## API
 - `GET /api/health`, `GET /api/health/db` – liveness / database check.
-- `POST /api/enquiries` – validation, honeypot, time check, DB-backed rate limit, stored in Postgres.
-- `GET /api/enquiries` – latest 500; requires `Authorization: Bearer <ADMIN_TOKEN>` (401 if wrong, 404 if disabled).
+- `POST /api/enquiries` – validation, honeypot, time check, DB-backed rate limit (429 when exceeded), stored in Postgres.
+- `GET /api/enquiries` – latest 500, admin only. Authenticate with `Authorization: Bearer <ADMIN_TOKEN>` or HTTP Basic (any username, `ADMIN_TOKEN` as password). 401 if wrong, 404 if `ADMIN_TOKEN` is unset. Returns an HTML table to browsers, JSON to scripts, and CSV with `?format=csv`.
+
+## Viewing enquiries
+Open `/api/enquiries` in a browser (e.g. `http://localhost:3001/api/enquiries` or `https://YOUR-DOMAIN/api/enquiries`). The browser shows a login box: enter any username and your `ADMIN_TOKEN` as the password. You get a sheet-style table (newest first, times in IST) with a "Download CSV" link that opens in Excel / Google Sheets. The token is never put in the URL. Always use HTTPS in production.
 
 ## Local development
 ```bash
@@ -51,6 +54,13 @@ npm run db:migrate
 npm run build && npm start  # site + API on http://localhost:3001
 ```
 Or run `npm start` (API) and `npm run dev` (Vite on :5173, proxies /api).
+
+Requires Node 20+ (the Neon driver v1 needs Node 19+). Restart `npm start` after changing `.env` or dependencies.
+
+## Troubleshooting
+- **`/api/enquiries` shows `{"error":"Unauthorized"}`** – you haven't logged in; use the browser login box (password = `ADMIN_TOKEN`).
+- **404 on `/api/enquiries`** – `ADMIN_TOKEN` is empty or the server was started before it was set.
+- **500 / `/api/health/db` fails** – check `DATABASE_URL` and that `npm run db:migrate` has been run on that database.
 
 ## Where things are
 - `src/data/company.ts` – all company details, scheme data, FAQ text, WhatsApp number (919944374182).
