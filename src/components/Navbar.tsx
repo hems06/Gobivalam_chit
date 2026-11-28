@@ -15,21 +15,29 @@ export function SectionLink({
   className,
   children,
   onClick,
+  scrollDelay = 0,
   ...rest
 }: {
   id: string;
   className?: string;
   children: React.ReactNode;
   onClick?: () => void;
+  /** Wait this many ms before scrolling (lets the mobile menu finish closing first). */
+  scrollDelay?: number;
 } & React.AriaAttributes) {
   const { pathname } = useLocation();
   const handle = (e: MouseEvent) => {
     onClick?.();
     if (pathname === "/") {
       e.preventDefault();
-      if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
-      else document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
-      history.replaceState(null, "", id === "home" ? "/" : `/#${id}`);
+      const go = () => {
+        if (id === "home") window.scrollTo({ top: 0, behavior: "smooth" });
+        else document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+      if (scrollDelay) setTimeout(go, scrollDelay);
+      else go();
+      // Keep the URL clean so a refresh always opens on Home.
+      if (window.location.hash) history.replaceState(null, "", "/");
     }
   };
   return (
@@ -124,7 +132,7 @@ export default function Navbar() {
             animate={{ height: "auto", opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.25 }}
-            className="overflow-hidden border-t border-forest/10 bg-white xl:hidden"
+            className="absolute inset-x-0 top-full overflow-hidden border-t border-forest/10 bg-white shadow-soft xl:hidden"
           >
             <ul className="container-x flex max-h-[calc(100vh-140px)] flex-col overflow-y-auto py-3">
               {NAV_LINKS.map((l) => (
@@ -132,6 +140,7 @@ export default function Navbar() {
                   <SectionLink
                     id={l.id}
                     onClick={() => setOpen(false)}
+                    scrollDelay={320}
                     aria-current={active === l.id ? "page" : undefined}
                     className={`flex min-h-[48px] items-center justify-between border-b border-forest/5 text-base font-semibold ${
                       active === l.id ? "text-forest" : "text-ink-soft"

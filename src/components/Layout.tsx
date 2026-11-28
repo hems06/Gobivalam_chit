@@ -8,6 +8,10 @@ import WhatsAppFab from "./WhatsAppFab";
 
 function ScrollManager() {
   const { pathname, hash } = useLocation();
+  // Don't let the browser restore a mid-page scroll position on refresh: the site opens on Home.
+  useEffect(() => {
+    if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+  }, []);
   useEffect(() => {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
