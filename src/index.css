@@ -1,0 +1,116 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 88px;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-ivory font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display text-forest;
+    letter-spacing: -0.01em;
+  }
+  .font-display,
+  h1,
+  h2,
+  h3 {
+    font-variant-numeric: lining-nums;
+    font-feature-settings: "lnum" 1;
+  }
+  :focus-visible {
+    outline: 2px solid #a8832b;
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-x {
+    @apply mx-auto w-full max-w-7xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-24;
+  }
+  .eyebrow {
+    @apply inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.22em] text-gold-700;
+  }
+  .eyebrow::before,
+  .eyebrow::after {
+    content: "";
+    @apply h-px w-8 bg-gold;
+  }
+  .eyebrow.left::after {
+    display: none;
+  }
+  .h-section {
+    @apply text-4xl font-semibold leading-[1.1] sm:text-5xl;
+  }
+  .lead {
+    @apply text-base leading-relaxed text-ink-soft sm:text-lg;
+  }
+
+  .btn {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2 rounded-full px-6 text-[15px] font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-60;
+  }
+  .btn-gold {
+    @apply bg-gradient-to-b from-gold to-[#c39b3e] text-forest-900 shadow-gold hover:-translate-y-0.5 hover:from-[#dcb965] hover:to-gold;
+  }
+  .btn-green {
+    @apply bg-forest text-ivory shadow-soft hover:-translate-y-0.5 hover:bg-forest-700;
+  }
+  .btn-outline {
+    @apply border border-forest/30 bg-white/60 text-forest hover:border-forest hover:bg-white;
+  }
+  .btn-outline-light {
+    @apply border border-gold/60 text-gold-300 hover:bg-gold/10;
+  }
+
+  .card {
+    @apply rounded-3xl border border-forest/10 bg-white shadow-card;
+  }
+  .field {
+    @apply w-full rounded-xl border border-forest/20 bg-white px-4 py-3 text-[15px] text-ink transition placeholder:text-ink/40 focus:border-forest focus:outline-none focus:ring-2 focus:ring-gold/50;
+  }
+  .field[aria-invalid="true"] {
+    @apply border-red-600 focus:ring-red-200;
+  }
+  .gold-rule {
+    @apply h-px w-full bg-gold-line;
+  }
+}
+
+.bg-paper {
+  background-image: radial-gradient(circle at 12% 8%, rgba(212, 175, 87, 0.14), transparent 40%),
+    radial-gradient(circle at 92% 90%, rgba(18, 107, 45, 0.07), transparent 42%);
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+.floaty {
+  animation: floaty 6s ease-in-out infinite;
+}
