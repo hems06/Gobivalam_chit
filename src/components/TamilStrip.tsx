@@ -4,7 +4,8 @@ function Ornament({ flip = false }: { flip?: boolean }) {
   return (
     <svg
       viewBox="0 0 120 12"
-      className={`h-3 w-20 text-gold sm:w-32 ${flip ? "-scale-x-100" : ""}`}
+      preserveAspectRatio="xMaxYMid slice"
+      className={`h-3 min-w-[2rem] flex-1 max-w-[3.5rem] text-gold sm:max-w-[8rem] ${flip ? "-scale-x-100" : ""}`}
       aria-hidden="true"
       fill="none"
     >
@@ -19,9 +20,12 @@ function Ornament({ flip = false }: { flip?: boolean }) {
 export default function TamilStrip() {
   return (
     <div className="border-b border-gold/40 bg-ivory">
-      <div className="container-x flex items-center justify-center gap-3 py-1.5 sm:gap-5">
+      <div className="container-x flex items-center justify-center gap-2.5 py-1.5 sm:gap-5">
         <Ornament />
-        <p lang="ta" className="font-tamil text-[17px] font-semibold leading-snug tracking-wide text-forest sm:text-xl">
+        <p
+          lang="ta"
+          className="shrink-0 whitespace-nowrap font-tamil text-[15px] font-semibold leading-snug tracking-wide text-forest min-[375px]:text-[17px] sm:text-xl"
+        >
           {COMPANY.tamilBrand}
         </p>
         <Ornament flip />

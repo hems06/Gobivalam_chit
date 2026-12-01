@@ -42,7 +42,7 @@ function PhoneMock() {
 
 export default function LiveAuction() {
   return (
-    <section id="live-auction" className="section bg-white">
+    <section id="live-auction" className="section overflow-hidden bg-white">
       <div className="container-x grid items-center gap-14 lg:grid-cols-[0.9fr_1.1fr]">
         <Reveal>
           <PhoneMock />

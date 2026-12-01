@@ -41,7 +41,7 @@ export default function Features() {
         </div>
 
         <Reveal delay={0.15}>
-          <aside className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest to-forest-800 p-9 text-ivory shadow-card sm:p-11">
+          <aside className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-forest to-forest-800 p-6 text-ivory shadow-card sm:p-11">
             <div className="absolute -right-10 -top-10 h-44 w-44 rounded-full border border-gold/30" aria-hidden="true" />
             <div className="absolute -right-4 -top-4 h-28 w-28 rounded-full border border-gold/40" aria-hidden="true" />
             <span className="inline-flex items-center gap-2 rounded-full bg-gold/15 px-3 py-1 text-xs font-bold uppercase tracking-widest text-gold-300 ring-1 ring-gold/40">

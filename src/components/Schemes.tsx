@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, CalendarDays, Coins, Info, Users } from "lucide-react";
+import { ArrowRight, CalendarDays, Coins, Users } from "lucide-react";
 import { SCHEMES, SCHEME_FILTERS, formatINR, type Scheme } from "../data/company";
 import { useEnquiry } from "./EnquiryContext";
 import { Reveal, SectionHeading } from "./ui";
@@ -111,14 +111,6 @@ export default function Schemes() {
             ))}
           </AnimatePresence>
         </motion.ul>
-
-        <div className="mx-auto mt-12 flex max-w-3xl items-start gap-3 rounded-2xl border border-gold/40 bg-ivory p-5 text-sm leading-relaxed text-ink-soft">
-          <Info className="mt-0.5 h-5 w-5 shrink-0 text-gold-700" aria-hidden="true" />
-          <p>
-            Scheme details are as advertised in the company brochure. Final scheme terms, eligibility and availability
-            are subject to the company's approved documentation. Please contact our team before enrolling.
-          </p>
-        </div>
       </div>
     </section>
   );

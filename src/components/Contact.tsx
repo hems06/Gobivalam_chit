@@ -18,7 +18,7 @@ export default function Contact() {
         <div className="mt-14 grid gap-8 lg:grid-cols-[0.95fr_1.05fr]">
           <Reveal>
             <div className="space-y-5">
-              <div className="rounded-3xl border border-forest/10 bg-ivory/60 p-7">
+              <div className="rounded-3xl border border-forest/10 bg-ivory/60 p-5 sm:p-7">
                 <ul className="space-y-6">
                   <li className="flex gap-4">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-forest text-gold">
@@ -103,7 +103,7 @@ export default function Contact() {
           </Reveal>
 
           <Reveal delay={0.1}>
-            <div className="rounded-3xl border border-gold/40 bg-ivory p-7 shadow-card sm:p-9">
+            <div className="rounded-3xl border border-gold/40 bg-ivory p-5 shadow-card sm:p-9">
               <h3 className="text-3xl font-semibold">Send us an enquiry</h3>
               <p className="mb-6 mt-2 text-sm text-ink-soft">
                 Fields marked <span className="text-red-700">*</span> are required.

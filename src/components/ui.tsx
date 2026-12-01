@@ -57,14 +57,15 @@ export function SectionHeading({
 }
 
 export function Logo({ size = 48, className = "" }: { size?: number; className?: string }) {
+  const responsive = /\bw-full\b/.test(className);
   return (
     <img
-      src="/images/logo-256.png"
+      src="/images/logo.svg"
       width={size}
       height={size}
       alt="Shri SR Gobivalam Chits Pvt Ltd – official Ganesha logo"
-      className={`shrink-0 rounded-full ${className}`}
-      style={{ width: size, height: size }}
+      className={`aspect-square shrink-0 rounded-full ${className}`}
+      style={responsive ? undefined : { width: size, height: size }}
     />
   );
 }
