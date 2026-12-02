@@ -69,12 +69,10 @@ export default function About() {
 
           <Reveal delay={0.1}>
             <div className="relative mx-auto max-w-[260px] sm:max-w-[380px] lg:max-w-[420px]">
-              <div className="absolute inset-0 -m-3.5 rounded-full border border-dashed border-gold/60 sm:-m-6" aria-hidden="true" />
-              <div className="absolute inset-0 -m-7 rounded-full border border-gold/25 sm:-m-12" aria-hidden="true" />
               <div className="relative rounded-full bg-white p-4 shadow-card ring-1 ring-gold/50 sm:p-5">
                 <Logo size={340} className="h-auto w-full" />
               </div>
-              <div className="relative mt-10 text-center sm:mt-12">
+              <div className="relative mt-6 text-center sm:mt-8">
                 <Sprout className="mx-auto h-5 w-5 text-gold-600" aria-hidden="true" />
                 <p className="mt-2 font-display text-3xl font-semibold italic text-forest">{COMPANY.tagline}</p>
               </div>
