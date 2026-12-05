@@ -33,8 +33,8 @@ export function whatsappLink(message: string = WHATSAPP_DEFAULT_MESSAGE): string
 }
 
 export const MAPS_EMBED_URL =
-  "https://www.google.com/maps/embed?origin=mfe&pb=!1m2!2m1!1spalaniyappa+complex,+684/4,+Kullampalayam,+Tamil+Nadu+638476";
-export const MAPS_OPEN_URL = "https://maps.app.goo.gl/7c8H3bgFBAyFxjLj9?g_st=iw";
+  "https://www.google.com/maps/embed?origin=mfe&pb=!1m12!1m8!1m3!1d7820.7702058700752!2d77.4679518!3d11.4520967!3m2!1i1024!2i768!4f13.1!2m1!1sShri+SR+Gobivalam!6i16";
+export const MAPS_OPEN_URL = "https://maps.app.goo.gl/M2eEQTpss82ZrcKM7";
 
 export interface Scheme {
   id: string;
